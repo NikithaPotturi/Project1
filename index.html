@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Attendance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 60%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Attendance</h1>
+
+    <form id="attendanceForm">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>John Smith</td>
+                    <td><input type="radio" name="student1" value="Present" required></td>
+                    <td><input type="radio" name="student1" value="Absent"></td>
+                </tr>
+                <tr>
+                    <td>Jane Doe</td>
+                    <td><input type="radio" name="student2" value="Present" required></td>
+                    <td><input type="radio" name="student2" value="Absent"></td>
+                </tr>
+                <tr>
+                    <td>Bob Johnson</td>
+                    <td><input type="radio" name="student3" value="Present" required></td>
+                    <td><input type="radio" name="student3" value="Absent"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button type="submit">Submit Attendance</button>
+    </form>
+
+    <script>
+        document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            let result = "Attendance Submitted:\n\n";
+
+            for (let pair of formData.entries()) {
+                result += `${pair[0]}: ${pair[1]}\n`;
+            }
+
+            alert(result);
+        });
+    </script>
+
+</body>
+
+</html>
